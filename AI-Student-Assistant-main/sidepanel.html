@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Student Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Chat Container -->
+  <div id="chat-container" class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#grad1)" opacity="0.9"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#grad2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#grad3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="12">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="grad2" x1="2" y1="17" x2="22" y2="22">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+              <linearGradient id="grad3" x1="2" y1="12" x2="22" y2="17">
+                <stop offset="0%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span>AI Student Assistant</span>
+        <div class="status-dot"></div>
+      </div>
+      <button id="clear-chat" class="header-btn" title="Clear Chat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Quick Actions -->
+    <div class="actions">
+      <button class="action-btn" id="action-explain" title="Explain Selected Text">
+        <span class="action-icon">📝</span>
+        <span>Explain</span>
+      </button>
+      <button class="action-btn" id="action-summarize" title="Summarize the entire page">
+        <span class="action-icon">📄</span>
+        <span>Summarize</span>
+      </button>
+      <button class="action-btn" id="action-code" title="Get coding help for this page">
+        <span class="action-icon">💻</span>
+        <span>Code Help</span>
+      </button>
+      <button class="action-btn" id="action-vision" title="Analyze Visible Screen">
+        <span class="action-icon">👁️</span>
+        <span>Screen</span>
+      </button>
+    </div>
+
+    <!-- Chat Area -->
+    <main id="chat-messages">
+      <!-- Welcome Message -->
+      <div class="welcome-card">
+        <div class="welcome-icon">✨</div>
+        <h3>Welcome!</h3>
+        <p>I'm your AI study buddy. Ask questions, get coding help with full code generation, explain highlighted text, or capture screenshots. Tap 🔊 on any reply to hear it aloud!</p>
+      </div>
+    </main>
+
+    <!-- Input Area -->
+    <footer>
+      <div class="input-wrapper">
+        <textarea id="chat-input" placeholder="Ask anything about this page..." rows="1"></textarea>
+        <button id="send-btn" class="send-btn" title="Send Message">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden">
+    <div class="loading-content">
+      <div class="spinner-ring">
+        <div></div><div></div><div></div><div></div>
+      </div>
+      <span>AI is thinking...</span>
+    </div>
+  </div>
+
+  <script src="marked.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

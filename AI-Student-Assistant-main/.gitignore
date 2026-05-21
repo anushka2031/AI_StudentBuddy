@@ -1,0 +1,8 @@
+# API keys (NEVER commit these)
+config.js
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Student Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Chat Container -->
+  <div id="chat-container" class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <div class="dot"></div>
+        <span>AI Student Assistant</span>
+      </div>
+      <button id="close-sidebar" class="icon-btn hidden" title="Close Sidebar" style="font-size: 14px; background: rgba(255,255,255,0.1); border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; border: none; outline: none; transition: 0.2s;">✖</button>
+    </header>
+
+    <!-- Quick Actions -->
+    <div class="actions">
+      <button class="action-btn" id="action-explain" title="Explain Selected Text">📝 Explain Text</button>
+      <button class="action-btn" id="action-summarize" title="Summarize the entire page">📄 Summarize</button>
+      <button class="action-btn" id="action-vision" title="Analyze Visible Screen">👁️ Analyze Screen</button>
+    </div>
+
+    <!-- Chat Area -->
+    <main id="chat-messages">
+      <!-- Welcome Message -->
+      <div class="message system">
+        Hi! I'm your AI study buddy. Ask me about this page, highlight text to explain, or take a screenshot for visual questions!
+      </div>
+    </main>
+
+    <!-- Input Area -->
+    <footer>
+      <div class="input-wrapper">
+        <textarea id="chat-input" placeholder="Ask anything about this page..." rows="1"></textarea>
+      </div>
+      <button id="send-btn" class="send-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="hidden">
+    <div class="spinner"></div>
+    <span>AI is thinking...</span>
+  </div>
+
+  <script src="marked.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
